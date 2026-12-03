@@ -5,7 +5,6 @@ from .train import router as training_router
 from .users import router as users_router
 from .notifications import router as notifications_router
 
-
 all_routers = [
     cards_router,
     collections_router,
