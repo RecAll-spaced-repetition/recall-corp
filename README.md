@@ -25,26 +25,58 @@ RecAll is a self-hosted flashcard app for spaced repetition. Create cards, organ
 
 ### Markdown editor
 
-Both sides of a card support Markdown, LaTeX formulas, images, audio, video and syntax-highlighted code blocks.
+Both sides of a card support
+- Markdown, 
+- LaTeX formulas, 
+- images, 
+- audio, 
+- video,
+- syntax-highlighted code blocks.
+
+<details>
+<summary>
+How it looks like
+</summary>
 
 ![Formats](./docs/images/formats.png)
 
+</details>
+
+<details>
+<summary>
 The editor supports keyboard shortcuts, undo, pasting links and dropping media files directly onto a card.
+</summary>
 
 ![](./docs/images/editor-active.png)
 ![](./docs/images/editor-demo.png)
 
+</details>
+
 ### Review scheduling
 
-RecAll uses each learner's review history to tune the [Python FSRS](https://github.com/open-spaced-repetition/py-fsrs) scheduler. The review calendar shows which collections are due on a selected day.
+RecAll uses each learner's review history to tune the intervals' scheduler. The review calendar shows which collections are due on a selected day.
+
+<details>
+<summary>
+Calendar
+</summary>
 
 ![Calendar](./docs/images/calendar.png)
+
+</details>
 
 ### File storage
 
 RecAll stores uploaded media in your MinIO instance. Attachments become public when a linked card is shared through a public collection.
 
+<details>
+<summary>
+You can delete files or copy theirs link to attach them to another card
+</summary>
+
 ![File controls](./docs/images/files.png)
+
+</details>
 
 ## How to use
 
@@ -55,7 +87,9 @@ RecAll stores uploaded media in your MinIO instance. Attachments become public w
 ### Self-hosting
 
 <details>
-<summary>RecAll is the completely self hosted project. Click here to see deployment instruction.</summary>
+<summary>
+RecAll is the completely self hosted project. Click here to see deployment instruction.
+</summary>
 
 1. **Prepare the server.** Use a Linux host with Docker Engine and Docker Compose 2.20.0 or later. Point your domain's DNS record to the host and allow incoming TCP connections on ports 80 and 443. The supplied Compose files also publish ports 5432, 8000, 8080, 9000 and 9001. Keep these reachable only from trusted hosts. Run the following commands from the root of a fresh checkout. [Compose requirements](https://docs.docker.com/reference/compose-file/include/)
 
@@ -144,7 +178,7 @@ See more in the [backend README](./backend/README.md).
 
 ### Infrastructure
 
-The root Compose file includes the frontend and backend stacks. Each stack can also run independently using its own Compose file. Nginx terminates TLS and routes `/api/` to FastAPI and `/` to the frontend.
+The root Compose file includes the frontend and backend composes. Each can also run independently using its own Compose file. Nginx ensures TLS and routes `/api/` to FastAPI and `/` to the frontend.
 
 ## Authors
 
